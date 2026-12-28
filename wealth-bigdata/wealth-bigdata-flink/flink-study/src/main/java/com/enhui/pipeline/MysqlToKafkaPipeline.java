@@ -9,26 +9,27 @@ import org.apache.flink.streaming.api.datastream.DataStream;
 import org.apache.flink.streaming.api.environment.StreamExecutionEnvironment;
 
 public class MysqlToKafkaPipeline {
-    public static void main(String[] args) throws Exception {
-        StreamExecutionEnvironment env = StreamExecutionEnvironment.getExecutionEnvironment();
+  public static void main(String[] args) throws Exception {
+    StreamExecutionEnvironment env = StreamExecutionEnvironment.getExecutionEnvironment();
 
-        DataStream<String> stream = env.addSource(new MysqlSourceFunction());
+    DataStream<String> stream = env.addSource(new MysqlSourceFunction());
 
-        // 看看读了什么东西
-        stream.print();
+    // 看看读了什么东西
+    stream.print();
 
-        KafkaSink<String> sink = KafkaSink.<String>builder()
-                .setBootstrapServers("kafka1:9092")
-                .setRecordSerializer(KafkaRecordSerializationSchema.builder()
-                        .setTopic("flink-source-topic")
-                        .setValueSerializationSchema(new SimpleStringSchema())
-                        .build()
-                )
-                .setDeliveryGuarantee(DeliveryGuarantee.AT_LEAST_ONCE)
-                .build();
+    KafkaSink<String> sink =
+        KafkaSink.<String>builder()
+            .setBootstrapServers("kafka1:9092")
+            .setRecordSerializer(
+                KafkaRecordSerializationSchema.builder()
+                    .setTopic("flink-source-topic")
+                    .setValueSerializationSchema(new SimpleStringSchema())
+                    .build())
+            .setDeliveryGuarantee(DeliveryGuarantee.AT_LEAST_ONCE)
+            .build();
 
-        stream.sinkTo(sink);
+    stream.sinkTo(sink);
 
-        env.execute("mysql to kafka");
-    }
+    env.execute("mysql to kafka");
+  }
 }

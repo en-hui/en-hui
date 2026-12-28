@@ -5,9 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import lombok.Data;
 
-/**
- * 二叉树数据结构
- */
+/** 二叉树数据结构 */
 @Data
 public class BinaryTree {
 

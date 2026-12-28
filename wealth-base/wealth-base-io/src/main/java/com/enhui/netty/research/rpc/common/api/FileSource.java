@@ -4,6 +4,6 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 public interface FileSource extends DpSource<String> {
-    @Override
-    List<String> snapshotTable(String tableName) throws ExecutionException, InterruptedException;
+  @Override
+  List<String> snapshotTable(String tableName) throws ExecutionException, InterruptedException;
 }

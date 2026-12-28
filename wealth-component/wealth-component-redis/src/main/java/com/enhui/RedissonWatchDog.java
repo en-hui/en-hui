@@ -36,8 +36,7 @@ public class RedissonWatchDog {
   }
 
   public static void main(String[] args) throws InterruptedException {
-    WealthRedissonClient client =
-        new WealthRedissonClient();
+    WealthRedissonClient client = new WealthRedissonClient();
     redissonClient = client.getRedissonClient();
 
     CountDownLatch countDownLatch = new CountDownLatch(2);

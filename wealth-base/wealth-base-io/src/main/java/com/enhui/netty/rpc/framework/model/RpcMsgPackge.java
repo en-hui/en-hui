@@ -6,6 +6,6 @@ import lombok.ToString;
 @Data
 @ToString
 public class RpcMsgPackge {
-    private RpcHeader header;
-    private RpcContent content;
+  private RpcHeader header;
+  private RpcContent content;
 }

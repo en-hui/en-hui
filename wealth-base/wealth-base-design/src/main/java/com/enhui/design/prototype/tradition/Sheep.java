@@ -6,7 +6,7 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class Sheep {
-    private String name;
-    private int age;
-    private String color;
+  private String name;
+  private int age;
+  private String color;
 }

@@ -1,5 +1,7 @@
 package com.enhui.kafka;
 
+import static com.enhui.kafka.AdminTest.KAFKA_PLAIN_JAAS_CONF;
+
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -17,7 +19,6 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import org.apache.kafka.clients.CommonClientConfigs;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -32,9 +33,9 @@ import org.apache.kafka.common.serialization.StringDeserializer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static com.enhui.kafka.AdminTest.KAFKA_PLAIN_JAAS_CONF;
-
-/** @Author 胡恩会 @Date 2021/7/20 0:19 */
+/**
+ * @Author 胡恩会 @Date 2021/7/20 0:19
+ */
 public class ConsumerTest {
   KafkaConsumer<String, String> consumer = null;
   String topic = "first";
@@ -53,7 +54,7 @@ public class ConsumerTest {
       properties.put(CommonClientConfigs.SECURITY_PROTOCOL_CONFIG, "SASL_PLAINTEXT");
       properties.put(SaslConfigs.SASL_MECHANISM, "PLAIN");
       properties.put(
-              SaslConfigs.SASL_JAAS_CONFIG, String.format(KAFKA_PLAIN_JAAS_CONF, "heh", "heh"));
+          SaslConfigs.SASL_JAAS_CONFIG, String.format(KAFKA_PLAIN_JAAS_CONF, "heh", "heh"));
     }
   }
 

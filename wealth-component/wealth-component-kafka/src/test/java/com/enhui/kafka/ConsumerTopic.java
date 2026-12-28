@@ -40,8 +40,8 @@ public class ConsumerTopic {
           AbstractKafkaAvroSerDeConfig.SCHEMA_REGISTRY_URL_CONFIG,
           String.format("http://%s:%s", "82.157.170.197", 8081));
     } else {
-//      topic = "v2_dptask_12.DP_GBK.DB2INST1.LNLNSJRN.9959";
-            topic = "test1";
+      //      topic = "v2_dptask_12.DP_GBK.DB2INST1.LNLNSJRN.9959";
+      topic = "test1";
       properties.setProperty(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, "kafka1:9092");
       properties.put(
           AbstractKafkaAvroSerDeConfig.SCHEMA_REGISTRY_URL_CONFIG,
@@ -74,7 +74,8 @@ public class ConsumerTopic {
       records = consumer.poll(Duration.ofMillis(1000));
     }
     String srcTableKey = "3220230101160242963001";
-    System.out.printf("topic：%s 拉到数据了,根据源表 LNJRN_KEY = %s 来分析 LNJRN_TEXT hex数据 \n", topic, srcTableKey);
+    System.out.printf(
+        "topic：%s 拉到数据了,根据源表 LNJRN_KEY = %s 来分析 LNJRN_TEXT hex数据 \n", topic, srcTableKey);
     for (ConsumerRecord<String, GenericRecord> record : records) {
       if (record.value().toString().contains(srcTableKey)) {
         LinkedHashMap<String, Object> map =

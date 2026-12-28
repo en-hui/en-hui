@@ -1,52 +1,91 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.enhui</groupId>
 
-    <artifactId>wealth</artifactId>
-    <groupId>com.enhui</groupId>
-    <version>1.0.0</version>
-    <modelVersion>4.0.0</modelVersion>
-    <packaging>pom</packaging>
+  <artifactId>wealth</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
 
-    <modules>
-        <module>wealth-util</module>
-        <module>wealth-base</module>
-        <module>wealth-component</module>
-        <module>wealth-bigdata</module>
-        <module>wealth-java17</module>
-    </modules>
+  <modules>
+    <module>wealth-ai</module>
+    <module>wealth-base</module>
+    <module>wealth-bigdata</module>
+    <module>wealth-component</module>
+  </modules>
 
-    <properties>
-        <maven.compiler.source>8</maven.compiler.source>
-        <maven.compiler.target>8</maven.compiler.target>
-        <project.version>1.0.0</project.version>
-        <model.version>4.0.0</model.version>
-    </properties>
+  <properties>
+    <maven.compiler.source>8</maven.compiler.source>
+    <maven.compiler.target>8</maven.compiler.target>
+    <project.version>1.0.0</project.version>
+    <model.version>4.0.0</model.version>
+    <spotless-maven-plugin.version>2.43.0</spotless-maven-plugin.version>
+    <google-java-format.version>1.25.0</google-java-format.version>
+  </properties>
 
-    <repositories>
-        <!-- https://developer.aliyun.com/mvn/guide -->
-        <repository>
-            <id>alimaven</id>
-            <name>aliyun maven</name>
-            <url>https://maven.aliyun.com/repository/central</url>
-        </repository>
-        <repository>
-            <id>apache snapshots</id>
-            <name>aliyun apache</name>
-            <url>https://maven.aliyun.com/repository/apache-snapshots</url>
-        </repository>
-        <repository>
-            <id>spring</id>
-            <name>aliyun spring</name>
-            <url>https://maven.aliyun.com/repository/spring</url>
-        </repository>
-    </repositories>
-    <pluginRepositories>
-        <pluginRepository>
-            <id>alimaven</id>
-            <name>aliyun maven</name>
-            <url>https://maven.aliyun.com/repository/central</url>
-        </pluginRepository>
-    </pluginRepositories>
+  <repositories>
+    <!-- https://developer.aliyun.com/mvn/guide -->
+    <repository>
+      <id>alimaven</id>
+      <name>aliyun maven</name>
+      <url>https://maven.aliyun.com/repository/central</url>
+    </repository>
+    <repository>
+      <id>apache snapshots</id>
+      <name>aliyun apache</name>
+      <url>https://maven.aliyun.com/repository/apache-snapshots</url>
+    </repository>
+    <repository>
+      <id>spring</id>
+      <name>aliyun spring</name>
+      <url>https://maven.aliyun.com/repository/spring</url>
+    </repository>
+  </repositories>
+  <pluginRepositories>
+    <pluginRepository>
+      <id>alimaven</id>
+      <name>aliyun maven</name>
+      <url>https://maven.aliyun.com/repository/central</url>
+    </pluginRepository>
+  </pluginRepositories>
+
+  <build>
+    <plugins>
+      <!-- 检查：mvn spotless:check   格式化：mvn spotless:apply -->
+      <plugin>
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+        <version>${spotless-maven-plugin.version}</version>
+        <configuration>
+          <java>
+            <googleJavaFormat>
+              <version>${google-java-format.version}</version>
+              <style>GOOGLE</style>
+              <reflowLongStrings>true</reflowLongStrings>
+              <formatJavadoc>true</formatJavadoc>
+              <groupArtifact>com.google.googlejavaformat:google-java-format</groupArtifact>
+            </googleJavaFormat>
+          </java>
+          <pom>
+            <includes>
+              <include>**/pom.xml</include>
+            </includes>
+            <sortPom>
+              <nrOfIndentSpace>2</nrOfIndentSpace>
+              <expandEmptyElements>false</expandEmptyElements>
+            </sortPom>
+          </pom>
+        </configuration>
+        <executions>
+          <execution>
+            <id>auto-google-java-format</id>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <phase>verify</phase>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 </project>

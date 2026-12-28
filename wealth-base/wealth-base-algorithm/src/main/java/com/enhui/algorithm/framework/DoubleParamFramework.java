@@ -1,4 +1,5 @@
 package com.enhui.algorithm.framework;
+
 /**
  * 两个参数的算法题<br>
  * 随机数据生成器<br>
@@ -36,6 +37,7 @@ public abstract class DoubleParamFramework<P1, P2, R> implements CodeFramework {
    * @return 参数1
    */
   protected abstract P1 randomParam1();
+
   /**
    * 生成随机参数
    *

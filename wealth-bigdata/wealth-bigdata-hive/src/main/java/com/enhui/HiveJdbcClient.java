@@ -21,10 +21,10 @@ public class HiveJdbcClient {
     Connection conn =
         DriverManager.getConnection("jdbc:hive2://heh-node02:10000/dp_test", "root", "root");
     Statement stmt = conn.createStatement();
-// 事务参数
-//    stmt.execute("set hive.support.concurrency=true");
-//    stmt.execute("set hive.exec.dynamic.partition.mode=nonstrict");
-//    stmt.execute("set hive.txn.manager=org.apache.hadoop.hive.ql.lockmgr.DbTxnManager");
+    // 事务参数
+    //    stmt.execute("set hive.support.concurrency=true");
+    //    stmt.execute("set hive.exec.dynamic.partition.mode=nonstrict");
+    //    stmt.execute("set hive.txn.manager=org.apache.hadoop.hive.ql.lockmgr.DbTxnManager");
     String insertSql =
         "INSERT INTO TABLE `dp_test`.`heh_sample1` (`id`, `name`, `age`, `smi`) VALUES (1,1,1,1)";
     boolean execute = stmt.execute(insertSql);

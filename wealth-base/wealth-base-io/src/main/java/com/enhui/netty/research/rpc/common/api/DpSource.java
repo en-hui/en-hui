@@ -5,5 +5,5 @@ import java.util.concurrent.ExecutionException;
 
 public interface DpSource<T> {
 
-    List<T> snapshotTable(String tableName) throws ExecutionException, InterruptedException;
+  List<T> snapshotTable(String tableName) throws ExecutionException, InterruptedException;
 }

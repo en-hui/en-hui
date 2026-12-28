@@ -14,6 +14,7 @@ public class RegistryConf {
 
   /** a服务的地址 */
   private String serviceA;
+
   /** b服务的地址 */
   private String serviceB;
 }

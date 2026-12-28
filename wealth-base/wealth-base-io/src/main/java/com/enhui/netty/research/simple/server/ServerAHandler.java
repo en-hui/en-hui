@@ -8,15 +8,14 @@ import io.netty.handler.logging.LogLevel;
 import io.netty.handler.logging.LoggingHandler;
 
 public class ServerAHandler extends ChannelInitializer<SocketChannel> {
-    @Override
-    protected void initChannel(SocketChannel socketChannel) throws Exception {
-        socketChannel
-                .pipeline()
-                .addLast(
-                        new LoggingHandler(LogLevel.DEBUG),
-                        new ProtobufDecoder(MsgProto.DpMessage.getDefaultInstance()),
-                        new ServiceAReadHandler()
-                ) // io.netty.handler.codec
-        ;
-    }
+  @Override
+  protected void initChannel(SocketChannel socketChannel) throws Exception {
+    socketChannel
+        .pipeline()
+        .addLast(
+            new LoggingHandler(LogLevel.DEBUG),
+            new ProtobufDecoder(MsgProto.DpMessage.getDefaultInstance()),
+            new ServiceAReadHandler()) // io.netty.handler.codec
+    ;
+  }
 }

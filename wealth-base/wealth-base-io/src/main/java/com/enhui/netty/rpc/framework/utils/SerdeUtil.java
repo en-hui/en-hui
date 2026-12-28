@@ -5,12 +5,12 @@ import java.io.IOException;
 import java.io.ObjectOutputStream;
 
 public class SerdeUtil {
-    private static ByteArrayOutputStream out = new ByteArrayOutputStream();
+  private static ByteArrayOutputStream out = new ByteArrayOutputStream();
 
-    public synchronized static byte[] serde(Object content) throws IOException {
-        out.reset();
-        ObjectOutputStream oout = new ObjectOutputStream(out);
-        oout.writeObject(content);
-        return out.toByteArray();
-    }
+  public static synchronized byte[] serde(Object content) throws IOException {
+    out.reset();
+    ObjectOutputStream oout = new ObjectOutputStream(out);
+    oout.writeObject(content);
+    return out.toByteArray();
+  }
 }

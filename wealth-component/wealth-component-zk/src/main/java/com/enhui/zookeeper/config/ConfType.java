@@ -1,7 +1,7 @@
 package com.enhui.zookeeper.config;
 
 public enum ConfType {
-  REGISTRY_CONF(RegistryConf.class,"registryConf", "模拟业务：注册配置");
+  REGISTRY_CONF(RegistryConf.class, "registryConf", "模拟业务：注册配置");
 
   private final Class confClass;
   private final String confName;
@@ -13,11 +13,11 @@ public enum ConfType {
     this.lockDesc = desc;
   }
 
-    public Class getConfClass() {
-        return confClass;
-    }
+  public Class getConfClass() {
+    return confClass;
+  }
 
-    public String getConfName() {
+  public String getConfName() {
     return confName;
   }
 

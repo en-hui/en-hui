@@ -1,18 +1,18 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+  <modelVersion>4.0.0</modelVersion>
 
-    <parent>
-        <artifactId>wealth-bigdata</artifactId>
-        <groupId>com.enhui</groupId>
-        <version>1.0.0</version>
-    </parent>
-
-    <artifactId>wealth-bigdata-flink</artifactId>
-    <packaging>pom</packaging>
+  <parent>
+    <groupId>com.enhui</groupId>
+    <artifactId>wealth-bigdata</artifactId>
     <version>1.0.0</version>
-    <modules>
-        <module>flink-study</module>
-    </modules>
+  </parent>
+
+  <artifactId>wealth-bigdata-flink</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <modules>
+    <module>flink-study</module>
+  </modules>
 
 </project>
